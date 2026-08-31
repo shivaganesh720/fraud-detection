@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+x#!/usr/bin/env python
 """
 simulator.py — Real-time transaction stream simulator for SentinelShield AI.
 
@@ -70,7 +70,7 @@ def _wait_for_api(api_url: str, retries: int = 5, delay: float = 2.0) -> bool:
     health_url = f"{api_url}/health"
     for attempt in range(1, retries + 1):
         try:
-            resp = requests.get(health_url, timeout=2)
+            resp = requests.get(health_url, timeout=5)
             if resp.status_code == 200:
                 print("🟢 API service is online and healthy.")
                 return True
@@ -186,7 +186,7 @@ def run_simulator(
             if api_online:
                 try:
                     res = requests.post(
-                        f"{api_url}/predict", json=payload, timeout=1.5
+                        f"{api_url}/predict", json=payload, timeout=5
                     )
                     if res.status_code == 200:
                         data          = res.json()
@@ -262,8 +262,8 @@ if __name__ == "__main__":
         help="Seconds between transaction posts (default: 0.5)",
     )
     parser.add_argument(
-        "--api", type=str, default="http://localhost:5000",
-        help="Root URL of the Flask predict API (default: http://localhost:5000)",
+        "--api", type=str, default="http://127.0.0.1:5000",
+        help="Root URL of the Flask predict API (default: http://127.0.0.1:5000)",
     )
     parser.add_argument(
         "--fraud-rate", type=float, default=0.10, dest="fraud_rate",
